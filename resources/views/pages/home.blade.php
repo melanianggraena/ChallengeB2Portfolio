@@ -46,13 +46,27 @@
     const toggleBtn = document.getElementById('theme-toggle');
     const html = document.documentElement;
 
-    // Load preferensi dari localStorage
-    html.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');
+    // Load tema tersimpan
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-bs-theme', savedTheme);
+    updateButtonText(savedTheme);
 
     toggleBtn.addEventListener('click', () => {
-        const newTheme = html.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+        const currentTheme = html.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
         html.setAttribute('data-bs-theme', newTheme);
         localStorage.setItem('theme', newTheme);
+
+        updateButtonText(newTheme);
     });
+
+    function updateButtonText(theme) {
+        if (theme === 'light') {
+            toggleBtn.innerHTML = '🌙 Dark Mode';
+        } else {
+            toggleBtn.innerHTML = '☀️ Light Mode';
+        }
+    }
 </script>
 @endpush
